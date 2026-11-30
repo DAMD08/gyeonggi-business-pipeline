@@ -4,7 +4,7 @@ import pandas as pd
 def check_duplicates(csv_path):
     df = pd.read_csv(csv_path, dtype=str)
     n = df.duplicated().sum()
-    if n: raise CheckFailed(f"{n} duplicados en {csv_path}")
+    if n: raise CheckFailed(f"{n} duplicate rows in {csv_path}")
 
 def read_header(csv_path):
     with open(csv_path, encoding="utf-8", newline="") as f:

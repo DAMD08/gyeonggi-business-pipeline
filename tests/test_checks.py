@@ -33,10 +33,10 @@ def test_check_nulls_pass(con):
 def test_check_duplicates(tmp_path):
     p = tmp_path / "test.csv"
     p.write_text("id, x\na, 1\nb, 2\n", encoding="utf-8")
-    check_duplicates(p, "id")
-    p.write_text("id, x\na, 1\na, 2\n", encoding="utf-8")
+    check_duplicates(p)
+    p.write_text("id, x\na, 1\na, 1\n", encoding="utf-8")
     with pytest.raises(CheckFailed):
-        check_duplicates(p, "id")
+        check_duplicates(p)
 
 def test_check_schema(tmp_path):
     p1 = tmp_path / "test1.csv"
